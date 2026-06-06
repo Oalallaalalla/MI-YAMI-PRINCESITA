@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupid's Catch - Un Regalo Especial</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cloud Background -->
+    <div class="clouds-container">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+    </div>
+    
+    <!-- Sparkles backdrop -->
+    <div class="sparkles-container" id="sparkles-bg"></div>
+
+    <div class="app-container">
+        <!-- 1. CONFIGURATION VIEW (Shown to the boyfriend first) -->
+        <section class="config-viewCard" id="view-config">
+            <div class="love-badge"><i class="fa-solid fa-heart"></i> CREAR REGALO DE AMOR</div>
+            <h2>¡Personaliza este detalle!</h2>
+            <p class="config-desc">Configura el juego antes de mostrárselo a tu novia. Al acumular 300 puntos, podrá abrir tu carta.</p>
+            
+            <div class="form-group">
+                <label for="novia-name"><i class="fa-solid fa-signature"></i> Nombre de tu Novia</label>
+                <input type="text" id="novia-name" placeholder="Ej. Mi Amor, Sofi..." max="25" value="Mi Amor">
+            </div>
+
+            <div class="form-group">
+                <label for="novia-message"><i class="fa-solid fa-envelope-open-text"></i> Tu Mensaje / Carta de Amor</label>
+                <textarea id="novia-message" rows="5" placeholder="Escribe aquí todo lo que sientes por ella..."></textarea>
+            </div>
+
+            <div class="form-group inline-checkbox">
+                <label class="switch">
+                    <input type="checkbox" id="enable-lofi" checked>
+                    <span class="slider"></span>
+                </label>
+                <span>Incluir música dulce en segundo plano</span>
+            </div>
+
+            <button class="btn btn-love btn-glow" id="btn-save-config">
+                <i class="fa-solid fa-magic"></i> Generar Regalo de Amor
+            </button>
+        </section>
+
+        <!-- 2. GAME VIEW (Shown to the girlfriend) -->
+        <section class="game-view hidden" id="view-game">
+            <header class="game-header">
+                <div class="recipient-badge">
+                    <i class="fa-solid fa-heart beating"></i> Para: <span id="display-novia-name">Mi Amor</span>
+                </div>
+                <div class="game-hud">
+                    <div class="hud-stat" title="Puntos del juego">
+                        <span class="hud-label">CORAZONES</span>
+                        <span class="hud-value" id="hud-score">0 / 300</span>
+                    </div>
+                </div>
+                <div class="game-controls">
+                    <button class="icon-btn" id="btn-game-mute" title="Silenciar">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Love Messages Ticker -->
+            <div class="love-ticker">
+                <span id="ticker-text">¡Atrapa todos los corazones del cielo!</span>
+            </div>
+
+            <!-- Canvas wrapper -->
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+            </div>
+            
+            <div class="touch-hint">
+                <span><i class="fa-solid fa-arrows-left-right"></i> Arrastra o usa flechas para mover la nube</span>
+            </div>
+        </section>
+
+        <!-- 3. LETTER VIEW (Shown upon victory) -->
+        <section class="letter-view hidden" id="view-letter">
+            <div class="letter-header">
+                <h2 class="congrats-title">¡Lo lograste!</h2>
+                <p>Cupido te ha entregado un sobre muy especial...</p>
+            </div>
+
+            <!-- CSS 3D Animated Envelope -->
+            <div class="envelope-wrapper">
+                <div class="envelope" id="love-envelope">
+                    <div class="flap"></div>
+                    <div class="pocket"></div>
+                    <div class="letter">
+                        <div class="letter-text">
+                            <h3 class="letter-greeting">Hola, <span id="letter-novia-name">Amor</span></h3>
+                            <p class="letter-body" id="letter-body-text">
+                                Eres la persona más increíble del mundo...
+                            </p>
+                            <span class="letter-signature">Con todo mi amor ♥</span>
+                        </div>
+                    </div>
+                    <!-- Wax Seal -->
+                    <div class="wax-seal" id="envelope-seal">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="click-hint" id="envelope-hint">
+                <i class="fa-solid fa-hand-pointer"></i> Haz clic en el sobre para abrir tu carta
+            </div>
+
+            <div class="letter-actions hidden" id="letter-actions-panel">
+                <button class="btn btn-love-outline" id="btn-replay">
+                    <i class="fa-solid fa-rotate-right"></i> Jugar de Nuevo
+                </button>
+                <button class="btn btn-love" id="btn-reconfigure">
+                    <i class="fa-solid fa-gear"></i> Editar Mensaje
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
